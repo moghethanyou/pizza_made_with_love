@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hot Honey Sicilian Pizza</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff7f1;
+      --surface: #fff1e7;
+      --accent: #d77c42;
+      --accent-soft: #f1c29d;
+      --text: #4a2b1f;
+      --muted: #7b5a4b;
+      --border: rgba(89, 55, 35, 0.12);
+      font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff7f1 0%, #f4e5d9 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(215, 124, 66, 0.15), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(217, 150, 103, 0.12), transparent 28%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 30px 24px 48px;
+    }
+
+    .title-block {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(132, 79, 54, 0.08);
+    }
+
+    .title-block h1 {
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .intro {
+      margin: 16px auto 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .personalize {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f7d7c2;
+      color: #9b4d27;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      margin-top: 26px;
+      display: block;
+      overflow: hidden;
+    }
+
+    .section-card {
+      margin-top: 32px;
+      padding: 28px 32px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+    }
+
+    .section-card h2 {
+      margin-top: 0;
+      font-size: 1.7rem;
+      color: #572f16;
+    }
+
+    .section-card p {
+      margin: 0 0 1rem;
+    }
+
+    .ingredients,
+    .directions {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .list-group {
+      background: #fff6f0;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(215, 124, 66, 0.16);
+    }
+
+    .list-group h3 {
+      margin: 0 0 0.8rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .list-group ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .list-group li {
+      margin-bottom: 0.55rem;
+    }
+
+    .step {
+      padding: 16px 20px;
+      background: #fff7f2;
+      border: 1px solid rgba(89, 55, 35, 0.08);
+      border-radius: 20px;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 0.6rem;
+      color: #8b421f;
+    }
+
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .image-row figure {
+      margin: 0;
+      background: #fff6f2;
+      border-radius: 20px;
+      border: 1px solid rgba(215, 124, 66, 0.14);
+      overflow: hidden;
+    }
+
+    .image-row img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .image-row figcaption {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .note-box {
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: #f7e6dc;
+      border-left: 4px solid var(--accent);
+      border-radius: 18px;
+      color: #6a3a21;
+    }
+
+    .footer {
+      margin-top: 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 20px 16px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="title-block">
+      <h1>Hot Honey Sicilian Pizza</h1>
+      <p class="intro">A cozy, romantic recipe page made with love — perfect for a special pizza date night together.</p>
+      <p class="personalize">PERSONALIZE: Replace the name below with your girlfriend's name</p>
+      <p class="intro"><strong>Made for:</strong> <span class="personalize">[Her Name]</span></p>
+    </section>
+
+    <img class="hero-image" src="photos/the_chefs.png" alt="A cozy pizza moment" />
+
+    <section class="section-card">
+      <h2>Sweet note to personalize</h2>
+      <p>Leave a special message here to make this recipe feel even more personal and warm.</p>
+      <div class="note-box">
+        <!-- PERSONALIZE: write your own message here -->
+        <p><strong>Dear <span class="personalize">[Her Name]</span>,</strong></p>
+        <p>Every bite of this pizza is a reminder that the best meals are the ones we share together.</p>
+        <p><strong>Love,</strong> <span class="personalize">[Your Name]</span></p>
+      </div>
+    </section>
+
+    <section class="section-card ingredients">
+      <h2>Ingredients</h2>
+      <div class="list-group">
+        <h3>The Dough</h3>
+        <ul>
+          <li>1.5 cups All-Purpose Flour</li>
+          <li>1/2 cup + 1 tbsp Warm water</li>
+          <li>1 tsp Instant yeast</li>
+          <li>1 tsp Salt</li>
+          <li>3 tbsp Olive oil (1 tbsp for dough, 2 tbsp for pan)</li>
+        </ul>
+      </div>
+
+      <div class="list-group">
+        <h3>The Toppings</h3>
+        <ul>
+          <li>1/2 cup Trader Joe's Marinara</li>
+          <li>1 cup (112g) Galbani part-skim mozzarella, freshly grated</li>
+          <li>2 oz Boar's Head turkey pepperoni</li>
+        </ul>
+      </div>
+
+      <div class="list-group">
+        <h3>The Hot Honey</h3>
+        <ul>
+          <li>1.5 tbsp Stop & Shop honey</li>
+          <li>1/2 tsp crushed red pepper flakes</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card directions">
+      <h2>Directions</h2>
+      <div class="step">
+        <strong>1. Mix and Knead the Dough</strong>
+        <p>Combine warm water, instant yeast, salt, and 1 tbsp olive oil in a bowl. Add flour and stir until a shaggy dough forms. Knead for 3–4 minutes until smooth and slightly sticky.</p>
+      </div>
+      <div class="step">
+        <strong>2. First Rise</strong>
+        <p>Cover the bowl and let the dough rise at room temperature for 1.5 to 2 hours, until doubled in size.</p>
+      </div>
+      <div class="step">
+        <strong>3. Oil the Pan and Stretch</strong>
+        <p>Pour 2 tbsp olive oil into an 8x8 pan. Press the dough into the pan and gently stretch it to the edges. If it resists, rest it for 15 minutes and try again.</p>
+      </div>
+      <div class="step">
+        <strong>4. Second Rise</strong>
+        <p>Cover the pan lightly and let the dough rise again for 1 hour until airy and thick.</p>
+      </div>
+      <div class="step">
+        <strong>5. Par-Bake the Crust</strong>
+        <p>Preheat oven to 450°F (230°C). Bake the stretched dough for 10 minutes to set the crust.</p>
+      </div>
+      <div class="step">
+        <strong>6. Load the Toppings</strong>
+        <p>Spread marinara, sprinkle grated mozzarella, and arrange pepperoni evenly across the surface.</p>
+      </div>
+      <div class="step">
+        <strong>7. Final Bake</strong>
+        <p>Bake again for 12–15 minutes until cheese is bubbling and edges are golden.</p>
+      </div>
+      <div class="step">
+        <strong>8. Hot Honey Finish</strong>
+        <p>Warm the honey with red pepper flakes for 10–15 seconds, then drizzle over the hot pizza as soon as it comes out of the oven.</p>
+      </div>
+      <div class="step">
+        <strong>9. Rest and Serve</strong>
+        <p>Let the pizza rest for 5 minutes, then cut into 4 squares and enjoy together.</p>
+      </div>
+    </section>
+
+    <section class="image-row section-card">
+      <figure>
+        <img src="photos/hot_honey.png" alt="Hot honey drizzle on pizza" />
+        <figcaption>Warm honey drizzle for a sweet finish.</figcaption>
+      </figure>
+      <figure>
+        <img src="photos/cheese.png" alt="Freshly grated mozzarella" />
+        <figcaption>Freshly grated cheese for gooey perfection.</figcaption>
+      </figure>
+    </section>
+
+    <div class="footer">
+      <p>Recipe inspired by the README and set up for a cozy, romantic pizza night.</p>
+      <p>Tip: change the <code>[Her Name]</code> and <code>[Your Name]</code> placeholders to personalize it fully.</p>
+    </div>
+  </div>
+</body>
+</html>
